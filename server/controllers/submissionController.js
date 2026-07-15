@@ -15,24 +15,16 @@ const submitTask = async (req, res) => {
     // Build the file URL from multer's saved file
     // with a different PORT or base URL
     const fileUrl = req.file
-      ? `http://localhost:5000/uploads/${req.file.filename}`
+      ? `http://localhost:5001/uploads/${req.file.filename}`
       : req.body.fileUrl || null;
-    // — no audit trail of re-submissions
-    let submission = await Submission.findOne({ taskId, talentId: req.user._id });
 
-    if (submission) {
-      // Overwrite: update in place
-      submission.fileUrl = fileUrl;
-      submission.notes = notes;
-      await submission.save();
-    } else {
-      submission = await Submission.create({
-        taskId,
-        talentId: req.user._id,
-        fileUrl,
-        notes,
-      });
-    }
+    //Always create a fresh submission to preserve history of all attempts.
+    const submission = await Submission.create({
+      taskId,
+      talentId: req.user._id,
+      fileUrl,
+      notes
+    })
 
     // Update task status to Submitted
     await Task.findByIdAndUpdate(taskId, { status: 'Submitted' });
@@ -49,6 +41,7 @@ const submitTask = async (req, res) => {
 const getSubmission = async (req, res) => {
   try {
     const submission = await Submission.findOne({ taskId: req.params.taskId })
+      .sort({ createdAt: -1 })
       .populate('talentId', 'name email');
 
     if (!submission) {
