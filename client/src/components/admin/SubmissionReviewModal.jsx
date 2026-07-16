@@ -1,5 +1,6 @@
 ﻿import { reviewSubmission } from '../../api/submissions';
 import ConfirmDialog from '../common/ConfirmDialog';
+import Avatar from '../common/Avatar';
 import { useState } from 'react';
 
 const REVIEW_STATUS_CLASS = {
@@ -48,7 +49,7 @@ const SubmissionReviewModal = ({ submission, onClose, onReviewed }) => {
               {task.dueDate && (
                 <span className="text-[12px] text-text-faint">Due: {task.dueDate}</span>
               )}
-              
+
               {task.status && (
                 <span className={`inline-block px-2 py-[2px] rounded-full text-[11px] font-medium status-badge-${task.status}`}>
                   {task.status}
@@ -59,9 +60,7 @@ const SubmissionReviewModal = ({ submission, onClose, onReviewed }) => {
 
           {/* Talent info */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full avatar-talent flex items-center justify-center text-[13px] font-bold text-white shrink-0">
-              {talent.name?.[0] ?? 'T'}
-            </div>
+            <Avatar src={talent.avatarUrl} name={talent.name || ''} size={36} />
             <div>
               <p className="text-[14px] font-medium text-text-primary">{talent.name || 'Unknown Talent'}</p>
               <p className="text-[12px] text-text-faint">{talent.email || '—'}</p>
@@ -92,7 +91,7 @@ const SubmissionReviewModal = ({ submission, onClose, onReviewed }) => {
               <a href={submission.fileUrl} target="_blank" rel="noreferrer"
                 className="flex items-center gap-2.5 text-[13px] text-primary font-medium hover:text-secondary transition-colors">
                 <span className="text-base">📎</span>
-                
+
                 <span className="underline underline-offset-2 truncate">{submission.fileUrl}</span>
                 <span className="text-text-faint text-[11px] shrink-0">↗ open</span>
               </a>

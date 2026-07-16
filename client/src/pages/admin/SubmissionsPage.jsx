@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Sidebar from '../../components/admin/Sidebar';
 import SubmissionReviewModal from '../../components/admin/SubmissionReviewModal';
+import Avatar from '../../components/common/Avatar';
 import { fetchAllSubmissions } from '../../api/submissions';
 
 const REVIEW_STATUS_CLASS = {
@@ -62,7 +63,7 @@ const SubmissionsPage = () => {
         <div className="bg-bg-card border border-border rounded-xl overflow-hidden">
           <div className="flex items-center justify-between px-6 py-5 border-b border-border">
             <h2 className="text-[16px] font-semibold text-text-primary">All Submissions</h2>
-            
+
             <span className="text-[12px] text-text-faint bg-bg-input border border-border px-2.5 py-1 rounded-full">
               {submissions.length} total
             </span>
@@ -81,7 +82,7 @@ const SubmissionsPage = () => {
                     <th className={thCls}>Talent</th>
                     <th className={thCls}>Notes</th>
                     <th className={thCls}>File</th>
-                    
+
                     <th className={thCls}>Submitted</th>
                     <th className={thCls}>Review Status</th>
                     <th className={thCls}>Actions</th>
@@ -101,15 +102,13 @@ const SubmissionsPage = () => {
                       {/* Talent */}
                       <td className={`${tdCls} whitespace-nowrap`}>
                         <div className="flex items-center gap-2">
-                          <div className="w-[26px] h-[26px] rounded-full avatar-talent flex items-center justify-center text-[11px] font-bold text-white shrink-0">
-                            {sub.talentId?.name?.[0] ?? '?'}
-                          </div>
+                          <Avatar src={sub.talentId?.avatarUrl} name={sub.talentId?.name || ''} size={26} />
                           <span className="text-text-primary">{sub.talentId?.name || '—'}</span>
                         </div>
                       </td>
 
                       {/* Notes — truncated, no tooltip */}
-                      
+
                       <td className={`${tdCls} max-w-[200px]`}>
                         <span className="block text-text-muted truncate text-[13px]">
                           {sub.notes || <span className="italic text-text-faint">No notes</span>}
