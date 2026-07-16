@@ -36,20 +36,20 @@ const getMyTasks = async (req, res) => {
 // @access Talent
 const claimTask = async (req, res) => {
   try {
-    // Two talents can both pass the status === 'Open' check before either saves,
-    // then both write Claimed. Proper fix: findOneAndUpdate({ _id, status: 'Open' })
-    const task = await Task.findById(req.params.id);
+    //Used findOneAndUpdate with {_id, status: 'Open} in the filter as findOneAndUpdate is a single
+    // atomic MongoDB operation, So only one of the concurrent requests matches an Open Task and the other gets null back and recieves the 400.
+
+    const task = await Task.findOneAndUpdate(
+      {_id: req.params.id, status: 'Open'},
+      {status: 'Claimed', assignedTo: req.user._id},
+      {new: true}
+    );
 
     if (!task) {
-      return res.status(404).json({ message: 'Task not found' });
+      const exists = await Task.exists({_id: req.params.id});
+      if(!exists) return res.status(404).json({message: 'Task not found.'});
+      return res.status(404).json({ message: 'Task is no longer available' });
     }
-
-    if (task.status !== 'Open') {
-      return res.status(400).json({ message: 'Task is no longer available' });
-    }
-    task.status = 'Claimed';
-    task.assignedTo = req.user._id;
-    await task.save();
 
     res.json(task);
   } catch (error) {
