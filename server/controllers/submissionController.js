@@ -15,7 +15,7 @@ const submitTask = async (req, res) => {
     // Build the file URL from multer's saved file
     // with a different PORT or base URL
     const fileUrl = req.file
-      ? `http://localhost:5001/uploads/${req.file.filename}`
+      ? `http://localhost:5000/uploads/${req.file.filename}`
       : req.body.fileUrl || null;
 
     //Always create a fresh submission to preserve history of all attempts.
