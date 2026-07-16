@@ -39,6 +39,7 @@ const STATUS_CLASS = {
   Submitted: 'status-badge-Submitted',
   Approved:  'status-badge-Approved',
   Rejected:  'status-badge-Rejected',
+  Completed: 'status-badge-Approved',
 };
 
 const TasksTable = ({ tasks, onEdit, onRefresh }) => {

@@ -89,9 +89,11 @@ const reviewSubmission = async (req, res) => {
     if (!submission) {
       return res.status(404).json({ message: 'Submission not found' });
     }
-    // — task stays 'Submitted' even after the submission is Approved/Rejected
-    // Proper flow: also update Task.status to 'Approved'/'Rejected'
-
+    //Cascade the review outcome to the parent task.
+    if (['Approved', 'Rejected'].includes(reviewStatus) && submission.taskId) {
+      const taskStatus = reviewStatus === 'Approved' ? 'Completed' : 'Rejected';
+      await Task.findByIdAndUpdate(submission.taskId._id, { status: taskStatus });
+    }
     res.json(submission);
   } catch (error) {
     res.status(500).json({ message: error.message });
