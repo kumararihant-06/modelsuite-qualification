@@ -1,4 +1,5 @@
 ﻿import { claimTask } from '../../api/talent';
+import { DueBadge } from '../../utils/dueUrgency.jsx';
 
 const STATUS_CLASS = {
   Open:      'status-badge-Open',
@@ -26,11 +27,14 @@ const TaskCard = ({ task, showClaimButton = false, onClaimed }) => {
       {/* Header: title + status */}
       <div className="flex items-start justify-between gap-2.5">
         <p className="text-[15px] font-semibold text-text-primary leading-snug">{task.title || 'Untitled Task'}</p>
-        {task.status && (
-          <span className={`shrink-0 inline-block px-2.5 py-[3px] rounded-full text-[11px] font-semibold tracking-[0.3px] ${STATUS_CLASS[task.status] || ''}`}>
-            {task.status}
-          </span>
-        )}
+        <div className="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
+          <DueBadge dueDate={task.dueDate} status={task.status} />
+          {task.status && (
+            <span className={`inline-block px-2.5 py-[3px] rounded-full text-[11px] font-semibold tracking-[0.3px] ${STATUS_CLASS[task.status] || ''}`}>
+              {task.status}
+            </span>
+          )}
+        </div>
       </div>
 
       

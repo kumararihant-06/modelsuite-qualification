@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DueBadge } from '../../utils/dueUrgency.jsx';
 import SubmitTaskModal from './SubmitTaskModal';
 
 /* ── Status badge classes ── */
@@ -107,6 +108,7 @@ const MyTasksList = ({ tasks, onRefresh }) => {
                 </button>
               )}
 
+              <DueBadge dueDate={task.dueDate} status={task.status} />
               {task.status ? (
                 <span
                   className={`inline-block px-2.5 py-[3px] rounded-full text-[11px] font-medium ${STATUS_CLASS[task.status] || ''}`}

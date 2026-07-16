@@ -1,4 +1,5 @@
 import { deleteTask } from '../../api/tasks';
+import { DueBadge } from '../../utils/dueUrgency.jsx';
 
 /* ── SVG Action Icons ── */
 const IconEdit = () => (
@@ -100,10 +101,13 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
 
               {/* Status badge */}
               <td className="table-td">
-                <span className={`inline-block px-2.5 py-[3px] rounded-full text-[11.5px] font-medium ${STATUS_CLASS[task.status] || 'status-badge-Open'}`}
-                  style={{ fontFamily: 'Inter, sans-serif' }}>
-                  {task.status || '—'}
-                </span>
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className={`inline-block px-2.5 py-[3px] rounded-full text-[11.5px] font-medium ${STATUS_CLASS[task.status] || 'status-badge-Open'}`}
+                    style={{ fontFamily: 'Inter, sans-serif' }}>
+                    {task.status || '—'}
+                  </span>
+                  <DueBadge dueDate={task.dueDate} status={task.status} />
+                </div>
               </td>
 
               {/* Assigned to */}
