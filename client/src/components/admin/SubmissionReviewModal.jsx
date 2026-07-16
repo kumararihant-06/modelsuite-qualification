@@ -1,4 +1,6 @@
 ﻿import { reviewSubmission } from '../../api/submissions';
+import ConfirmDialog from '../common/ConfirmDialog';
+import { useState } from 'react';
 
 const REVIEW_STATUS_CLASS = {
   Pending:  'status-badge-Submitted',
@@ -7,7 +9,7 @@ const REVIEW_STATUS_CLASS = {
 };
 
 const SubmissionReviewModal = ({ submission, onClose, onReviewed }) => {
-
+  const [confirmingReject, setConfirmingReject] = useState(false);
   const handleReview = async (status) => {
     try {
       await reviewSubmission(submission._id, status);
@@ -105,7 +107,7 @@ const SubmissionReviewModal = ({ submission, onClose, onReviewed }) => {
               className="flex-1 py-2.5 bg-bg-input text-text-muted border border-border rounded-lg text-sm font-medium cursor-pointer hover:bg-bg-hover hover:text-text-primary transition-all font-sans">
               Cancel
             </button>
-            <button onClick={() => handleReview('Rejected')}
+            <button onClick={() => setConfirmingReject(true)}
               className="flex-1 py-2.5 bg-danger/10 text-danger border border-danger/30 rounded-lg text-sm font-semibold cursor-pointer hover:bg-danger/20 transition-all font-sans">
               ✕ Reject
             </button>
@@ -116,6 +118,16 @@ const SubmissionReviewModal = ({ submission, onClose, onReviewed }) => {
           </div>
         </div>
       </div>
+      {confirmingReject && (
+        <ConfirmDialog
+          title="Reject submission?"
+          message={`Reject ${submission.talentId?.name || 'this talent'}'s submission for "${submission.taskId?.title || 'this task'}"? The task will be marked as Rejected.`}
+          confirmLabel="Reject"
+          danger
+          onConfirm={() => { setConfirmingReject(false); handleReview('Rejected'); }}
+          onCancel={() => setConfirmingReject(false)}
+        />
+      )}
     </div>
   );
 };
